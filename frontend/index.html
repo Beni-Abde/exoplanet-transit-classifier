@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exo-Explorer Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="stars-bg">
+        <div class="stars"></div>
+        <div class="stars2"></div>
+        <div class="stars3"></div>
+    </div>
+    
+    <!-- Gradient Orbs -->
+    <div class="gradient-orb orb-1"></div>
+    <div class="gradient-orb orb-2"></div>
+    <div class="gradient-orb orb-3"></div>
+
+    <div class="container">
+        <header class="main-header">
+            <div class="header-glow"></div>
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="50" cy="50" r="20" fill="url(#planet-gradient)" class="planet-core"/>
+                        <circle cx="50" cy="50" r="30" fill="none" stroke="url(#ring-gradient)" stroke-width="2" opacity="0.6" class="planet-ring"/>
+                        <circle cx="50" cy="50" r="40" fill="none" stroke="url(#ring-gradient)" stroke-width="1" opacity="0.3" class="planet-ring-outer"/>
+                        <defs>
+                            <linearGradient id="planet-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+                            </linearGradient>
+                            <linearGradient id="ring-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" style="stop-color:#38bdf8;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#8b5cf6;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="glitch-text">EXO-EXPLORER</h1>
+                    <p class="subtitle">ECOLE CENTRALE CASABLANCA</p>
+                </div>
+            </div>
+            <div class="status-indicator">
+                <span class="status-dot"></span>
+                <span>M5 HORIZONS</span>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <aside class="sidebar">
+                <!-- Mode Selector -->
+                <div class="glass-card mode-card">
+                    <div class="card-header">
+                        <h3>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M12 6v6l4 2"></path>
+                            </svg>
+                            Operation Mode
+                        </h3>
+                    </div>
+                    <div class="mode-selector">
+                        <button id="mode-explorer" class="mode-btn active" data-mode="explorer">
+                            <span class="mode-label">Explorer</span>
+                            <span class="mode-desc">Interactive Learning</span>
+                        </button>
+                        <button id="mode-researcher" class="mode-btn" data-mode="researcher">
+                            <span class="mode-label">Researcher</span>
+                            <span class="mode-desc">Batch Analysis</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Model Performance -->
+                <div class="glass-card stats-card">
+                    <div class="card-header">
+                        <h3>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                            </svg>
+                            Model Performance
+                        </h3>
+                    </div>
+                    <div id="model-stats-container" class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-label">Accuracy</span>
+                            <span class="stat-value shimmer">--</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Explorer Controls -->
+                <div id="explorer-controls" class="glass-card control-card">
+                    <div class="card-header">
+                        <h3>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                            </svg>
+                            Load Candidate
+                        </h3>
+                    </div>
+                    <button id="load-random-btn" class="action-btn primary">
+                        <span>Generate Random</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="23 4 23 10 17 10"></polyline>
+                            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Researcher Controls -->
+                <div id="researcher-controls" class="glass-card control-card hidden">
+                    <div class="card-header">
+                        <h3>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path>
+                                <polyline points="13 2 13 9 20 9"></polyline>
+                            </svg>
+                            Data Input
+                        </h3>
+                    </div>
+                    <div class="upload-zone">
+                        <input type="file" id="csv-file-input" accept=".csv" hidden>
+                        <label for="csv-file-input" class="upload-label">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="17 8 12 3 7 8"></polyline>
+                                <line x1="12" y1="3" x2="12" y2="15"></line>
+                            </svg>
+                            <span class="upload-text">Drop CSV or Click to Upload</span>
+                            <span class="upload-hint">Batch classification supported</span>
+                        </label>
+                    </div>
+                </div>
+            </aside>
+
+            <section class="main-panel">
+                <!-- Explorer View -->
+                <div id="explorer-view" class="view-container">
+                    <!-- Prediction Display -->
+                    <div class="glass-card prediction-card">
+                        <div class="prediction-header">
+                            <h2>Classification Result</h2>
+                            <div class="confidence-badge">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                                </svg>
+                                <span id="probability-display">Confidence: 0.0%</span>
+                            </div>
+                        </div>
+                        <div id="prediction-output" class="prediction-result">
+                            <span class="prediction-text">AWAITING CLASSIFICATION</span>
+                        </div>
+                        <div class="explanation-container">
+                            <div class="explanation-icon"></div>
+                            <p id="explanation-text">Adjust parameters or load a candidate to see AI prediction analysis.</p>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Parameters -->
+                    <div class="glass-card parameters-card">
+                        <div class="card-header">
+                            <h3>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                    <path d="M12 1v6m0 6v6m5.2-13.2l-4.2 4.2m-6 6l-4.2 4.2m18.4 0l-4.2-4.2m-6-6L1 1"></path>
+                                </svg>
+                                Interactive Parameters
+                            </h3>
+                            <span class="param-count">8 Features</span>
+                        </div>
+                        <div id="slider-container" class="sliders-container"></div>
+                    </div>
+
+                    <!-- Feature Importance Chart -->
+                    <div class="glass-card chart-card">
+                        <div class="card-header">
+                            <h3>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="18" y1="20" x2="18" y2="10"></line>
+                                    <line x1="12" y1="20" x2="12" y2="4"></line>
+                                    <line x1="6" y1="20" x2="6" y2="14"></line>
+                                </svg>
+                                Feature Importance Analysis
+                            </h3>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="importance-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Researcher View -->
+                <div id="researcher-view" class="view-container hidden">
+                    <!-- Manual Entry -->
+                    <div class="glass-card manual-entry-card">
+                        <div class="card-header">
+                            <h3>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                </svg>
+                                Manual Parameter Entry
+                            </h3>
+                        </div>
+                        <form id="manual-entry-form" class="manual-form"></form>
+                        <button id="classify-manual-btn" class="action-btn primary full-width">
+                            <span>Classify Candidate</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="9 11 12 14 22 4"></polyline>
+                                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Results Table -->
+                    <div class="glass-card results-card">
+                        <div class="card-header">
+                            <h3>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                                    <polyline points="10 9 9 9 8 9"></polyline>
+                                </svg>
+                                Classification Results
+                            </h3>
+                        </div>
+                        <div id="results-table-container" class="results-table-wrapper">
+                            <div class="empty-state">
+                                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M9 11l3 3L22 4"></path>
+                                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                                </svg>
+                                <p>Upload CSV or classify manually to see results</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
